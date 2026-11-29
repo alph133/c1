@@ -1,0 +1,1468 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="高二化學氣體定律九個主題，附 45 題詳解、答案速查與入門說明。">
+  <meta name="theme-color" content="#102f2b">
+  <title>氣體定律九大主題基礎練習詳解</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142b29;
+      --green: #16604f;
+      --line: #dce7e1;
+      font-family: system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--ink);
+      background: #eef4f0;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    .wrap { width: min(73rem, calc(100% - 3rem)); margin-inline: auto; }
+    .hero {
+      border-bottom: .32rem solid #b7dc8d;
+      background: linear-gradient(112deg, #102f2b 30%, #164f41);
+      color: #fff;
+      padding-block: clamp(2.3rem, 6vw, 5rem) clamp(2.1rem, 5vw, 3.45rem);
+    }
+    .hero p { margin: 0; color: #d1e9de; font-size: .95rem; }
+    .hero h1 {
+      margin: .55rem 0 .85rem;
+      font-size: clamp(1.8rem, 4.8vw, 3.55rem);
+      line-height: 1.22;
+      letter-spacing: .015em;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1rem, 3vw, 2rem);
+      padding-block: clamp(1rem, 3.5vw, 2.5rem) 3rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 1.05rem;
+    }
+    .picker { position: sticky; top: 1.25rem; padding: 1.35rem; }
+    .field + .field { margin-top: 1.12rem; }
+    label { display: block; font-size: .95rem; font-weight: 700; margin-bottom: .43rem; }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: "";
+      width: .55rem;
+      height: .55rem;
+      border: solid var(--green);
+      border-width: 0 2px 2px 0;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-72%) rotate(45deg);
+      pointer-events: none;
+    }
+    select, .answer-toggle {
+      width: 100%;
+      min-height: 3rem;
+      border-radius: .55rem;
+      font: inherit;
+      cursor: pointer;
+    }
+    select {
+      appearance: none;
+      color: var(--ink);
+      background: #f7faf8;
+      border: 1px solid #a9bfb4;
+      padding: .6rem 2.1rem .6rem .75rem;
+      text-overflow: ellipsis;
+    }
+    .answer-toggle {
+      margin-top: 1.25rem;
+      padding: .55rem .75rem;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+    }
+    .answer-toggle:hover { background: #124a3d; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+    .content { grid-column: 2; min-width: 0; }
+    .picker[hidden] + .content { grid-column: 1 / -1; }
+    .topic, .answers { padding: clamp(1rem, 4vw, 2.6rem); }
+    .answers:not([hidden]) + .topic, .topic + .topic { margin-top: 1rem; }
+    .topic[hidden] + .topic { margin-top: 0; }
+    .topic-name { margin: 0 0 .45rem; font-size: 1rem; font-weight: 700; color: var(--green); }
+    .solution h3, .answers h2 {
+      margin: 0 0 1.15rem;
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      line-height: 1.3;
+    }
+    .solution + .solution { margin-top: 1.65rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+    .solution[hidden] + .solution { margin-top: 0; padding-top: 0; border-top: 0; }
+    .prose { font-size: 1.03rem; line-height: 1.8; overflow-wrap: anywhere; }
+    .prose p, .prose ul, .prose ol { margin: .65rem 0 1.05rem; }
+    .prose :last-child { margin-bottom: 0; }
+    .prose li + li { margin-top: .38rem; }
+    .prose ol, .prose ul { padding-inline-start: 1.55rem; }
+    .prose h3 { margin: 1.55rem 0 .45rem; color: var(--green); font-size: 1.12rem; }
+    .prose .answer {
+      color: #184636;
+      background: #e9f3db;
+      padding: .78rem 1rem;
+      border-radius: .58rem;
+      margin-top: 1.35rem;
+    }
+    .guide { margin-top: 1.65rem; border-top: 1px solid var(--line); }
+    .guide summary { padding-top: 1rem; }
+    .basics { margin-top: 1rem; padding: .95rem clamp(1rem, 4vw, 2.6rem); }
+    summary { color: var(--green); font-weight: 700; cursor: pointer; line-height: 1.5; }
+    details > .prose { margin-block: .65rem .35rem; }
+    .table-scroll { overflow-x: auto; margin-block: .7rem 1rem; }
+    table { width: 100%; min-width: 25rem; border-collapse: collapse; }
+    .answers table { min-width: 41rem; }
+    th, td { padding: .52rem .66rem; border: 1px solid var(--line); text-align: start; vertical-align: top; }
+    th { background: #edf6f1; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    @media (max-width: 48rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .content { grid-column: 1; }
+      .picker { position: static; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p>高二化學 · 上學期第二次段考</p>
+      <h1>氣體定律九大主題基礎練習詳解</h1>
+      <p>9 個主題 · 45 題</p>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <section class="card picker" aria-label="選擇題目" id="picker" hidden>
+      <div class="field">
+        <label for="topic">主題</label>
+        <div class="select-wrap">
+          <select id="topic"><option value="01">01 波以耳定律</option>
+<option value="02">02 查理定律</option>
+<option value="03">03 亞佛加厥定律</option>
+<option value="04">04 理想氣體方程式</option>
+<option value="05">05 道耳頓分壓定律</option>
+<option value="06">06 排水集氣法與水蒸氣分壓</option>
+<option value="07">07 水蒸氣、相對濕度與含液體容器</option>
+<option value="08">08 壓力計與壓力單位</option>
+<option value="09">09 真實氣體與理想氣體</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="question">題號</label>
+        <div class="select-wrap">
+          <select id="question"><option value="01">第 01 題</option>
+<option value="02">第 02 題</option>
+<option value="03">第 03 題</option>
+<option value="04">第 04 題</option>
+<option value="05">第 05 題</option></select>
+        </div>
+      </div>
+      <button type="button" id="answer-toggle" class="answer-toggle"
+              aria-controls="answers" aria-expanded="false">答案速查</button>
+      <p id="selection-status" class="sr-only" role="status"></p>
+    </section>
+    <div class="content">
+      <section id="answers" class="card answers" aria-labelledby="answers-title">
+        <h2 id="answers-title">答案速查</h2>
+        <div class="prose"><div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>主題</th>
+<th>第 01 題</th>
+<th>第 02 題</th>
+<th>第 03 題</th>
+<th>第 04 題</th>
+<th>第 05 題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 波以耳定律</td>
+<td>C</td>
+<td>D</td>
+<td>D，10 atm</td>
+<td>D，40 mL</td>
+<td>E，180 個</td>
+</tr>
+<tr>
+<td>02 查理定律</td>
+<td>D</td>
+<td>C</td>
+<td>B，200.0 mL</td>
+<td>D，22.4 L</td>
+<td>C</td>
+</tr>
+<tr>
+<td>03 亞佛加厥定律</td>
+<td>同溫同壓下，等體積的氣體含相同數目的粒子</td>
+<td>C</td>
+<td>D</td>
+<td>B，乙丙</td>
+<td>B，8 g</td>
+</tr>
+<tr>
+<td>04 理想氣體方程式</td>
+<td>E</td>
+<td>B、D、E</td>
+<td>E</td>
+<td>C，3：1</td>
+<td>C，177 ℃</td>
+</tr>
+<tr>
+<td>05 道耳頓分壓定律</td>
+<td>A</td>
+<td>C</td>
+<td>A，0.10</td>
+<td>D，200 mmHg</td>
+<td>C，16：1</td>
+</tr>
+<tr>
+<td>06 排水集氣法與水蒸氣分壓</td>
+<td>B、C</td>
+<td>C，740 mmHg</td>
+<td>B，726 mmHg</td>
+<td>C，738 torr</td>
+<td>C，44.9 mL</td>
+</tr>
+<tr>
+<td>07 水蒸氣、相對濕度與含液體容器</td>
+<td>E</td>
+<td>D</td>
+<td>A</td>
+<td>D，1.00 atm</td>
+<td>A，1.42 g</td>
+</tr>
+<tr>
+<td>08 壓力計與壓力單位</td>
+<td>C</td>
+<td>C</td>
+<td>D，684 torr</td>
+<td>D，910 mm</td>
+<td>C，左端高 36 cm</td>
+</tr>
+<tr>
+<td>09 真實氣體與理想氣體</td>
+<td>A</td>
+<td>A</td>
+<td>C</td>
+<td>A、B、D</td>
+<td>A、C、D</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+      </section>
+      <section class="card topic" id="topic-01" aria-labelledby="topic-title-01">
+<h2 class="topic-name" id="topic-title-01">01 波以耳定律</h2>
+<article class="solution" id="01/01" aria-labelledby="heading-01-01">
+<h3 id="heading-01-01">第 01 題　定溫壓縮時壓力為何增加</h3>
+<div class="prose"><p><strong>讀題。</strong> 「密閉」表示氣體粒子留在裡面，「壓縮」表示可用空間變小，「定溫」表示題目把粒子的平均運動快慢維持在原本水準。題目要從粒子怎麼碰壁，解釋為什麼壓力變大。</p>
+<p class="answer"><strong>答案（C）氣體粒子碰撞容器壁的頻率增加。</strong></p>
+<ol>
+<li>容器密閉，壓縮過程中粒子數與氣體總質量固定。</li>
+<li>同一種氣體的溫度固定時，粒子的平均平動動能與平均速率維持不變。</li>
+<li>體積縮小後，粒子更密集，器壁每單位面積在相同時間內受到更多次撞擊，因此壓力上升。從巨觀來看，固定 n、T 時，P＝nRT/V，V 減小便使 P 增大。</li>
+</ol>
+<p>想像在同一塊器壁上畫一個小方框，觀察一秒內有多少粒子撞到方框。壓縮後，同一空間大小裡有更多粒子，因此方框一般會被撞更多次。每秒更多次的撞擊，就會使它受到的平均力增大。以體積縮成一半為例，理想氣體在定溫下的壓力會成為兩倍。</p>
+<p>選項（A）與（D）分別誤以為壓縮會增加粒子數與氣體重量。（B）與（E）所說的平均速率、平均動能增加，在本題定溫條件下都不成立。</p>
+</div>
+</article>
+<article class="solution" id="01/02" aria-labelledby="heading-01-02">
+<h3 id="heading-01-02">第 02 題　從氦氣的 P–V 圖比較溫度</h3>
+<div class="prose"><p><strong>讀題。</strong> P–V 圖的每條曲線代表同一份氦氣在某個固定溫度下的各組壓力和體積。題目要比較三條線的溫度。「定量」表示三條曲線用的是同樣多的氦氣。</p>
+<p class="answer"><strong>答案（D）T₁＞T₂＞T₃。</strong></p>
+<ol>
+<li>橫軸是體積 V，縱軸是壓力 P。任選一個三條曲線都能讀到的體積，沿著該體積往上看，圖中壓力由高到低依序對應 T₁、T₂、T₃。</li>
+<li>氦氣莫耳數固定，所比較的體積也相同。由 T＝PV/(nR) 可知，壓力較高的曲線代表較高的絕對溫度。</li>
+<li>因此最高的 T₁ 曲線代表最高溫，接著是 T₂、T₃。</li>
+</ol>
+<p>讀圖時，在橫軸選一個體積，想像從該點畫一條直線往上，依序碰到三條曲線。三個交點的高度就是同一體積下的三個壓力。若各挑不同體積的點，P 和 V 都在影響 PV，單看點的高低便不能直接比較溫度。</p>
+</div>
+</article>
+<article class="solution" id="01/03" aria-labelledby="heading-01-03">
+<h3 id="heading-01-03">第 03 題　兩瓶氣體同溫轉入第三瓶</h3>
+<div class="prose"><p><strong>讀題。</strong> 兩個原鋼瓶各有 10 L，氮氣和氧氣各為 5 atm。題目說將氣體「全部」充入另一個 10 L 鋼瓶，要求最後一個瓶子的氣壓。初態的兩個 10 L 分屬兩個瓶子，末態則是兩種氣體共用一個 10 L 空間。</p>
+<p class="answer"><strong>答案（D）10 atm。</strong></p>
+<ol>
+<li>每個原鋼瓶中的氣體有 P₁V₁＝5 atm × 10 L＝50 L·atm。同溫時，莫耳數 n＝PV/(RT)，兩瓶各帶入相同的莫耳數。</li>
+<li>混合後，兩份氣體都能分布到新瓶的 10 L 空間。氮氣和氧氣在新瓶中的分壓各為 50 L·atm ÷ 10 L＝5 atm。</li>
+<li>相加得 P總＝5＋5＝10 atm。也可用 P總 × 10 L＝(50＋50) L·atm 列式，將 100 L·atm 除以 10 L，留下壓力單位 atm。</li>
+</ol>
+<p>還可以只觀察倍數。新瓶體積與原本任一鋼瓶相同，總莫耳數是原本任一鋼瓶的兩倍。保持溫度後，相同空間裡的粒子多一倍，總壓便從 5 atm 變為 10 atm。</p>
+<p>題意指定兩份氣體全部轉入第三瓶，因此末態氣體所占的體積為 10 L。若改成連通兩個原鋼瓶，末態體積才會按連通後的空間另算。</p>
+</div>
+</article>
+<article class="solution" id="01/04" aria-labelledby="heading-01-04">
+<h3 id="heading-01-04">第 04 題　活塞加上一個及兩個重物</h3>
+<div class="prose"><p><strong>讀題。</strong> 初態沒有加重物，氦氣為 1 atm、60 mL。放一個後體積是 48 mL，問放兩個相同重物後的體積。活塞是能上下移動的蓋子，重物越多，往下的力越大，氣體會被壓縮到能抵住新負載的位置。</p>
+<p class="answer"><strong>答案（D）40 mL。</strong></p>
+<ol>
+<li>未放重物時，氦氣壓力為 1 atm，體積為 60 mL。放上第一個重物後，體積變成 48 mL，因此壓力變為 P₁＝(1 atm × 60 mL) ÷ 48 mL＝1.25 atm。</li>
+<li>按附圖的兩個相同重物計算。每個重物使活塞上的負載增加 1.25－1.00＝0.25 atm 對應的壓力。</li>
+<li>放上兩個重物後，氦氣壓力為 1.00＋2 × 0.25＝1.50 atm，體積為 V₂＝(1 atm × 60 mL) ÷ 1.50 atm＝40 mL。</li>
+</ol>
+<p>1.25 atm 是放上一個重物後的<strong>總壓</strong>，其中 1.00 atm 是原有的外界壓力，只有增加的 0.25 atm 來自重物。活塞面積固定，兩個相同重物增加的壓力是 0.50 atm，原有大氣壓仍只算一次。</p>
+<p>相同重物使壓力每次增加相同數值。由於 V 與 P 成反比，體積每次縮小的量會改變，不能連續扣 12 mL。</p>
+</div>
+</article>
+<article class="solution" id="01/05" aria-labelledby="heading-01-05">
+<h3 id="heading-01-05">第 05 題　用氦氣鋼瓶填充氣球</h3>
+<div class="prose"><p><strong>讀題。</strong> 鋼瓶容積不變，為 20 L，開始有 10 atm，每個氣球充到 1 atm、1 L。要算氣球數，先求鋼瓶能流出的氦氣量，再除以每個氣球所需的量。溫度相同時，可以用 PV 的數值比較氦氣量。</p>
+<p class="answer"><strong>答案（E）180 個。</strong></p>
+<ol>
+<li>鋼瓶起初的 PV＝10 atm × 20 L＝200 L·atm。每個充好的氣球需要 1 atm × 1 L＝1 L·atm 所對應的氦氣量。</li>
+<li>題目按鋼瓶靠壓差直接充氣、忽略損失計算。鋼瓶降至 1 atm 時已達充氣的極限，鋼瓶內仍有 1 atm × 20 L＝20 L·atm 所對應的氦氣。</li>
+<li>可供氣球使用的是 200－20＝180 L·atm，共可充 180 ÷ 1＝180 個。</li>
+</ol>
+<p>也可先把鋼瓶減少的壓力寫成 10－1＝9 atm。鋼瓶體積固定，所以離開鋼瓶的氦氣相當於 9 atm × 20 L＝180 L·atm。若將這些氦氣想成在 1 atm 下裝進一個大袋子，會得到 180 L，分給每球 1 L 就是 180 個。</p>
+<p>選項（C）的 200 個來自把鋼瓶內原有的氦氣全數計入，漏掉等壓時留在瓶內的部分。</p>
+</div>
+</article>
+<details class="guide"><summary>主題觀念</summary>
+<div class="prose"><p>定量氣體在定溫下有 PV＝常數，因此壓力與體積成反比。運用 P₁V₁＝P₂V₂ 時，要確認兩邊描述的是同一份氣體。遇到充氣、混合或分裝，可以用同溫下的 PV 比較各份氣體的莫耳數。</p>
+</div></details>
+</section>
+<section class="card topic" id="topic-02" aria-labelledby="topic-title-02">
+<h2 class="topic-name" id="topic-title-02">02 查理定律</h2>
+<article class="solution" id="02/01" aria-labelledby="heading-02-01">
+<h3 id="heading-02-01">第 01 題　可用查理定律解釋的生活現象</h3>
+<div class="prose"><p><strong>讀題。</strong> 五個選項都提到氣體，但題目要找接近「氣體量維持、壓力近似固定、升溫使體積增加」的現象。看到體積改變時，可先問是加了氣體、動了壓力，還是改變了溫度。</p>
+<p class="answer"><strong>答案（D）凹陷的寶特瓶浸入熱水後恢復原形。</strong></p>
+<p>把瓶內留有空氣、瓶身可以變形的情境視為近似定壓。熱水把熱傳給瓶內空氣。當空氣受熱、瓶壁一開始還沒有移動時，內部壓力會上升。瓶壁可動，空氣便推開凹下的地方，在接近外界壓力下占據較大的空間。查理定律用來理解這個受熱膨脹的結果，瓶壁移動過程仍可有短暫壓差。</p>
+<ul>
+<li>（A）吹氣使空氣進入氣球，增加氣球內的氣體莫耳數。</li>
+<li>（B）擠壓氣球使氣體所占體積減少，氣壓上升而可能破裂。</li>
+<li>（C）汽水開瓶後液面上方的二氧化碳分壓降低，溶解的二氧化碳逸出。</li>
+<li>（E）已有（D）符合題意。</li>
+</ul>
+</div>
+</article>
+<article class="solution" id="02/02" aria-labelledby="heading-02-02">
+<h3 id="heading-02-02">第 02 題　天燈上升的主因</h3>
+<div class="prose"><p><strong>讀題。</strong> 題目提到天燈的下方開口並點火，要求的是天燈為什麼向上移動。這裡同時用到兩個觀念。加熱使內部空氣密度降低，密度差讓浮力有機會超過整盞天燈的重量。</p>
+<p class="answer"><strong>答案（C）空氣受熱膨脹、密度變低。</strong></p>
+<ol>
+<li>天燈下方開口，內外壓力可視為接近。空氣受熱後，同樣多的空氣在近似定壓下會占較大的體積。由於燈罩內能容納的空間有限，部分熱空氣會從開口流出。</li>
+<li>由 PV＝nRT 及 ρ＝m/V＝nM/V，可得空氣密度 ρ＝PM/(RT)。在壓力近似相同的情況下，燈內的空氣溫度較高、密度較低。</li>
+<li>天燈受到的浮力相當於所排開的外界空氣重量。當浮力大於燈罩、燃料和內部熱空氣的總重量時，天燈就會上升。</li>
+</ol>
+<p>密度是「同一大小的空間有多少質量」。如果比較同樣大小的一袋熱空氣和一袋外部冷空氣，壓力相近時，熱空氣的袋子裡粒子較少，因此較輕。天燈裡頭的熱空氣占據燈罩內的空間，使這些較輕的空氣取代原先同體積的冷空氣。</p>
+<p>燃燒在這一題主要提供熱量，所以耗氧（A）與碰撞燈壁（D）無法解釋主要升力。（B）把理想氣體模型誤當成加熱後的物質狀態。（E）的噴氣反作用力也非主要升力來源。</p>
+</div>
+</article>
+<article class="solution" id="02/03" aria-labelledby="heading-02-03">
+<h3 id="heading-02-03">第 03 題　127 ℃ 升至 527 ℃ 的體積</h3>
+<div class="prose"><p><strong>讀題。</strong> 一份氣體從 127 ℃ 升到 527 ℃，原有體積 100.0 mL，壓力固定。問題是最後的體積有多大。由於是同一份氣體，而且壓力固定，選 V/T＝常數。</p>
+<p class="answer"><strong>答案（B）200.0 mL。</strong></p>
+<ol>
+<li>將初、末溫度換成開爾文。T₁＝127＋273＝400 K，T₂＝527＋273＝800 K。</li>
+<li>氣體定量且定壓，V₂/V₁＝T₂/T₁＝800/400＝2。</li>
+<li>V₂＝100.0 mL × 2＝200.0 mL。</li>
+</ol>
+<p>若從公式慢慢移項，先寫 100.0 mL/(400 K)＝V₂/(800 K)，兩邊乘以 800 K。右側的 800 K 消掉，左側剩 100.0 mL × (800 K/400 K)，所以答案保留 mL。</p>
+<p>選項（D）的 414.9 mL 來自直接用 527/127 當成溫度比。查理定律的倍數關係要從絕對零度開始比較。</p>
+</div>
+</article>
+<article class="solution" id="02/04" aria-labelledby="heading-02-04">
+<h3 id="heading-02-04">第 04 題　體積與攝氏溫度圖的縱軸截距</h3>
+<div class="prose"><p><strong>讀題。</strong> 圖中縱軸寫 V，橫軸寫 t(℃)，氣體是 1 mol、壓力 1 atm。「截距」是線和某個座標軸的交點所讀到的座標。問 V 軸截距，要沿著 V 軸讀出體積，因此橫座標要取 0 ℃。</p>
+<p class="answer"><strong>答案（D）22.4 L。</strong></p>
+<ol>
+<li>附圖橫軸標的是 t(℃)。V 軸上的截距表示橫座標為 0，也就是 0 ℃（約 273 K）時的體積。</li>
+<li>代入 n＝1 mol、P＝1 atm。V＝nRT/P＝1 × 0.082 × 273 ÷ 1≈22.4 L。</li>
+<li>選項（E）的 24.5 L 約是 1 mol 理想氣體在 25 ℃、1 atm 下的體積。若把直線往左外推，V＝0 對應約 −273 ℃，那個點是攝氏溫度軸的截距。</li>
+</ol>
+<p>也可先將直線寫成 V＝(nR/P) × (t＋273)。攝氏 t 每增加 1，括號內的開爾文數值也增加 1，所以圖形是斜直線。當 t＝0，括號仍留下 273，體積因此是正值，交點自然在原點上方。</p>
+</div>
+</article>
+<article class="solution" id="02/05" aria-labelledby="heading-02-05">
+<h3 id="heading-02-05">第 05 題　升溫 1 度時的體積百分率</h3>
+<div class="prose"><p><strong>讀題。</strong> 五種變化都維持 1 atm，而且都只加熱 1 ℃ 或 1 K。題目問的是各自比原來多百分之幾。需要把每個初溫換成 K，作為其增加率的分母。</p>
+<p class="answer"><strong>答案（C）100 K → 101 K。</strong></p>
+<p>由 V₂/V₁＝T₂/T₁ 可得體積增加百分率＝(V₂－V₁)/V₁ × 100%＝(T₂－T₁)/T₁ × 100%。選項都升高 1 K，所以初溫越低，百分率越大。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th style="text-align:right">初溫（K）</th>
+<th style="text-align:right">體積增加百分率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">373</td>
+<td style="text-align:right">約 0.268%</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">273</td>
+<td style="text-align:right">約 0.366%</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">1.00%</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">0.500%</td>
+</tr>
+<tr>
+<td>E</td>
+<td style="text-align:right">473</td>
+<td style="text-align:right">約 0.211%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>0 ℃ 要先換成約 273 K，才能與選項中的 100 K、200 K 比較。</p>
+<p>例如（C）的初溫是 100 K，末溫 101 K，V₂/V₁＝101/100＝1.01，表示末態體積是初態的 101%，增加量就是初態的 1%。（D）從 200 K 增到 201 K，倍率是 1.005，增加量降為 0.5%。兩個選項同樣增加 1 K，差別在那 1 K 占原本溫度多少。</p>
+</div>
+</article>
+<details class="guide"><summary>主題觀念</summary>
+<div class="prose"><p>定量氣體在定壓下有 V/T＝常數。體積比使用絕對溫度比。每次升高相同溫度時，體積增加百分率由初始的絕對溫度決定。</p>
+</div></details>
+</section>
+<section class="card topic" id="topic-03" aria-labelledby="topic-title-03">
+<h2 class="topic-name" id="topic-title-03">03 亞佛加厥定律</h2>
+<article class="solution" id="03/01" aria-labelledby="heading-03-01">
+<h3 id="heading-03-01">第 01 題　寫出定律的完整條件</h3>
+<div class="prose"><p><strong>讀題。</strong> 這題是文字作答，要求把「在什麼條件下」和「有哪些量相同」一起寫出。可以先想像兩瓶等體積的不同氣體，讓兩瓶的溫度和壓力都一樣，再比較兩瓶的粒子數。</p>
+<p class="answer"><strong>作答範例</strong>。在相同溫度、相同壓力下，相同體積的氣體含有相同數目的粒子。換言之，在定溫、定壓下，氣體體積與其莫耳數成正比。</p>
+<p>由 PV＝nRT 可得 V/n＝RT/P。當 T、P 相同時，等體積就對應等莫耳數，也對應相同的粒子數。作答時要寫出「氣體」、「相同溫度」和「相同壓力」。分子氣體數分子，例如 H₂，單原子氣體則數原子，例如 He。</p>
+<p>例如同溫同壓下，1 L 的 H₂ 和 1 L 的 O₂ 含相同數目的分子。若同條件改取 2 L 的 O₂，它會有 1 L 樣品兩倍的分子數。H₂ 與 O₂ 的每個分子重得不同，所以兩瓶同體積、同數目分子的氣體仍可有不同質量。</p>
+</div>
+</article>
+<article class="solution" id="03/02" aria-labelledby="heading-03-02">
+<h3 id="heading-03-02">第 02 題　同體積的物質何者分子數相同</h3>
+<div class="prose"><p><strong>讀題。</strong> 題目已經給了常溫、常壓與同體積，還要逐組確認兩種物質是否都是氣體。固態、液態的粒子排列方式不同，判斷相同體積裡有多少粒子時，還需要密度和莫耳質量。</p>
+<p class="answer"><strong>答案（C）氫氣與氧氣。</strong></p>
+<ul>
+<li>（A）金、銅在常溫常壓下均為固態金屬，不能用氣體定律由體積推得粒子數相等。</li>
+<li>（B）水和冰的每個分子都是 H₂O，但液態水與冰的密度不同。等體積的水和冰質量不同，分子數也不同。常溫常壓下冰也會熔化。</li>
+<li>（C）H₂、O₂ 都是氣體，同溫同壓又等體積，因此 H₂ 分子與 O₂ 分子的數目相同。</li>
+<li>（D）甲烷在常溫常壓下是氣體，乙醇是液體。氣體的 V/n 關係不能套用到乙醇液體。</li>
+<li>（E）乾冰是固態 CO₂，二氧化碳在本題指氣態 CO₂。化學式相同仍不足以推出兩種狀態的等體積樣品含同樣多的分子。</li>
+</ul>
+<p>「水和冰都是 H₂O」只確定了每個分子的種類。要推粒子數，可從 m＝ρV 開始。用同一個體積 V，較密的一種質量多，除以相同的 H₂O 莫耳質量後，得到的莫耳數也較多。</p>
+</div>
+</article>
+<article class="solution" id="03/03" aria-labelledby="heading-03-03">
+<h3 id="heading-03-03">第 03 題　各取 1 克時哪種氣體體積最大</h3>
+<div class="prose"><p><strong>讀題。</strong> 五個選項分別取 1 g 氣體，溫度和壓力相同。要求最大體積，先把每種氣體的克數換成莫耳數。可把 1 g 想成固定的質量額度。單個分子越輕，這個額度裡就容得下越多個分子。</p>
+<p class="answer"><strong>答案（D）H₂。</strong></p>
+<p>同溫同壓下，莫耳數越大，體積越大。各取 1 g 時，n＝1/M，因此莫耳質量最小者的莫耳數最大。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>氣體</th>
+<th style="text-align:right">莫耳質量（g/mol）</th>
+<th style="text-align:right">1 g 的莫耳數（mol）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O₂</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">0.03125</td>
+</tr>
+<tr>
+<td>N₂</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">約 0.0357</td>
+</tr>
+<tr>
+<td>CH₄</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0.0625</td>
+</tr>
+<tr>
+<td>H₂</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.500</td>
+</tr>
+<tr>
+<td>NO₂</td>
+<td style="text-align:right">46</td>
+<td style="text-align:right">約 0.0217</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>依題意把各成分視為所列分子計算，H₂ 的莫耳數最大，所以同溫同壓下其體積最大。</p>
+<p>以 H₂ 與 O₂ 對照，H₂ 每個分子有兩個氫原子，莫耳質量為 2 × 1＝2 g/mol。O₂ 則是 2 × 16＝32 g/mol。1 g 的 H₂ 含 0.50 mol，1 g 的 O₂ 含 0.03125 mol，H₂ 莫耳數為 O₂ 的 16 倍，其體積也為 O₂ 的 16 倍。</p>
+</div>
+</article>
+<article class="solution" id="03/04" aria-labelledby="heading-03-04">
+<h3 id="heading-03-04">第 04 題　等體積、等壓的 X 與 Y 比較</h3>
+<div class="prose"><p><strong>讀題。</strong> 兩個燒瓶的體積相同，裝氣都是 1 atm，又同在室溫。秤得 X 氣體比較重，題目要分別判斷粒子數、分子量和莫耳數。每瓶各裝多少粒子由 P、V、T 判斷，每個分子有多重則用秤重結果判斷。</p>
+<p class="answer"><strong>答案（B）乙、丙。</strong></p>
+<ol>
+<li>兩瓶氣體的 P、V、T 相同，由 n＝PV/(RT) 可得 nₓ＝nᵧ，因此丙正確。</li>
+<li>粒子數等於莫耳數乘上亞佛加厥常數，所以粒子數也相同。甲所稱的 X 粒子更多不成立。</li>
+<li>X 的氣體質量較大，而兩者的莫耳數相同。由莫耳質量 M＝m/n 可知 Mₓ＞Mᵧ，所以乙正確。</li>
+</ol>
+<p>把它想成兩盒各裝 12 顆球。兩盒的顆數一樣，若 X 盒中的球總質量較大，那就表示 X 盒單顆球的平均質量較大。氣體中，一盒對應一個燒瓶，一顆球對應一個氣體分子。</p>
+</div>
+</article>
+<article class="solution" id="03/05" aria-labelledby="heading-03-05">
+<h3 id="heading-03-05">第 05 題　由 2 L 氧氣推算 64 L 氫氣質量</h3>
+<div class="prose"><p><strong>讀題。</strong> 已知 2 L 的 O₂ 重 4 g，要推算同溫同壓下 64 L 的 H₂ 重幾克。先用氧氣的克數得到「每 2 L 有多少莫耳」，再放大到 64 L，最後才用氫氣的莫耳質量轉回克數。</p>
+<p class="answer"><strong>答案（B）8 g。</strong></p>
+<ol>
+<li>氧氣的莫耳質量為 32 g/mol，因此 2 L 氧氣含 n(O₂)＝4 ÷ 32＝0.125 mol。</li>
+<li>氫氣與氧氣同溫同壓。64 L 是 2 L 的 32 倍，所以 64 L 氫氣含 0.125 × 32＝4.00 mol。</li>
+<li>氫氣的莫耳質量是 2 g/mol，因此 m(H₂)＝4.00 × 2＝8.00 g。</li>
+</ol>
+<p>體積放大 32 倍，莫耳數也放大 32 倍。由於對照的氣體從 O₂ 換為 H₂，最後還要用 H₂ 的莫耳質量換算。</p>
+<p>另一種算法是先求同體積的氫氣樣本。2 L 的 H₂ 與 2 L 的 O₂ 同樣有 0.125 mol，所以 2 L H₂ 重 0.125 mol × 2 g/mol＝0.25 g。64 L 是 32 份 2 L，故 32 × 0.25 g＝8 g。兩種算法都用到了同溫同壓時的體積與粒子數關係。</p>
+</div>
+</article>
+<details class="guide"><summary>主題觀念</summary>
+<div class="prose"><p>同溫、同壓下，氣體的體積與莫耳數成正比。質量相同時，可先用 n＝m/M 換算莫耳數，再比較體積或粒子數。</p>
+</div></details>
+</section>
+<section class="card topic" id="topic-04" aria-labelledby="topic-title-04">
+<h2 class="topic-name" id="topic-title-04">04 理想氣體方程式</h2>
+<article class="solution" id="04/01" aria-labelledby="heading-04-01">
+<h3 id="heading-04-01">第 01 題　同溫、同莫耳數、等體積時的氣壓</h3>
+<div class="prose"><p><strong>讀題。</strong> 將 1 mol 的 H₂、O₂、CO₂、CH₄ 各放進一個等體積容器。溫度相同，題目問哪瓶的氣壓最大。先辨認「各 1 mol」已經告訴你四瓶的粒子數相同，無需再將克數換成莫耳數。</p>
+<p class="answer"><strong>答案（E）均相等。</strong></p>
+<ol>
+<li>四種氣體分別都是 1 mol，所以粒子數相同。各容器的體積相同，溫度也相同。</li>
+<li>代入 P＝nRT/V，各瓶的 n、R、T、V 都一樣，因而 H₂、O₂、CO₂、CH₄ 的氣壓相等。</li>
+<li>不同氣體的莫耳質量會影響同莫耳數樣品的質量。理想氣體方程式在此使用的是莫耳數，所以毋須把分子量代入比較壓力。</li>
+</ol>
+<p>以 H₂ 和 O₂ 為例，1 mol 分別約重 2 g 與 32 g。兩瓶質量差 16 倍，卻都約含 6.02 × 10²³ 個分子。把這些分子放在同樣大小、同溫的空間內，以理想模型計算會得到相同的氣壓。若題目改成「各取 1 g」，才要分別算 n＝m/M。</p>
+</div>
+</article>
+<article class="solution" id="04/02" aria-labelledby="heading-04-02">
+<h3 id="heading-04-02">第 02 題　由哪些定律組合理想氣體方程式</h3>
+<div class="prose"><p><strong>讀題。</strong> 題目提供五條定律，問哪幾條可以組成 PV＝nRT。先把等式寫成 V＝nRT/P，會看到 V 受 n、T、P 三個量影響。每條正確選項都能說明其中一項關係。</p>
+<p class="answer"><strong>答案（B）、（D）、（E）。</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>定律</th>
+<th>對應關係</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td>波以耳定律</td>
+<td>固定 n、T 時，V ∝ 1/P。</td>
+</tr>
+<tr>
+<td>D</td>
+<td>亞佛加厥定律</td>
+<td>固定 P、T 時，V ∝ n。</td>
+</tr>
+<tr>
+<td>E</td>
+<td>題目所稱查理–給呂薩克定律</td>
+<td>固定 n、P 時，V ∝ T。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>將三項比例關係合併，得到 V ∝ nT/P。以 R 表示比例常數，便有 V＝nRT/P，移項得到 PV＝nRT。道耳頓分壓定律（A）描述混合氣體的總壓，亨利定律（C）描述氣體溶解度與分壓的關係。</p>
+<p>「∝」讀作「與……成正比」。V ∝ nT/P 的意思是，將其他量保持固定時，n 或 T 加倍會讓 V 加倍，P 加倍會讓 V 減半。這三個方向分別對應（D）、（E）、（B）。合併後乘上固定的 R，比例符號才能寫成等號。</p>
+</div>
+</article>
+<article class="solution" id="04/03" aria-labelledby="heading-04-03">
+<h3 id="heading-04-03">第 03 題　R＝0.082 時的單位</h3>
+<div class="prose"><p><strong>讀題。</strong> 這題不需算出壓力或體積，只問 R 的數值寫成 0.082 時，後面要接什麼單位。看到一個常數連在等式中，可以先移項把它留在等號的一邊，再用其他量的單位推出答案。</p>
+<p class="answer"><strong>答案（E）L·atm/(mol·K)。</strong></p>
+<ol>
+<li>將 PV＝nRT 改寫成 R＝PV/(nT)。</li>
+<li>使用數值 0.082 時，P 用 atm，V 用 L，n 用 mol，T 用 K。</li>
+<li>將單位代入得 R 的單位為 (atm × L)/(mol × K)。分母同時包含 mol 與 K。</li>
+</ol>
+<p>例如（C）使用 m³，比選項（E）的 L 大 1000 倍，同一個 R 改用 m³ 表示時，數值會變為約 0.000082。若使用 Pa、m³，R 的數值則約為 8.31，因為 Pa·m³＝J。</p>
+<p>可以將正確單位放回 nRT 檢查。mol × [L·atm/(mol·K)] × K 會約掉 mol 和 K，只留下 L·atm，和等號左側 PV 的單位相同。（A）、（D）把本應放在分子的量放錯位置。（B）的 J/(atm·L) 是兩種能量單位的比，無法當成這裡的 R。</p>
+</div>
+</article>
+<article class="solution" id="04/04" aria-labelledby="heading-04-04">
+<h3 id="heading-04-04">第 04 題　依表格求 A、B 的壓力比</h3>
+<div class="prose"><p><strong>讀題。</strong> 表格每欄是一種氣體，題目要找 A 的壓力比上 B 的壓力。可先加一欄絕對溫度，再把同一欄的 n、T、V 一起代入。若把 B 的溫度和 A 的體積混在同一式子，就不會得到任一種氣體的壓力。</p>
+<p class="answer"><strong>答案（C）Pₐ：Pᵦ＝3：1。</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>氣體</th>
+<th style="text-align:right">體積（L）</th>
+<th style="text-align:right">莫耳數（mol）</th>
+<th style="text-align:right">攝氏溫度（℃）</th>
+<th style="text-align:right">絕對溫度（K）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">27</td>
+<td style="text-align:right">300</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">127</td>
+<td style="text-align:right">400</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li>由 P＝nRT/V，A 的 nT/V＝2 × 300 ÷ 5＝120 mol·K/L。</li>
+<li>B 的 nT/V＝1 × 400 ÷ 10＝40 mol·K/L。</li>
+<li>比值中的 R 可以約掉，所以 Pₐ：Pᵦ＝120：40＝3：1。</li>
+</ol>
+<p>雖然 B 的溫度較高，A 的莫耳數較多且體積較小。算壓力比時要同時考慮這三個量。</p>
+<p>亦可從 P＝(n/V)RT 理解結果。A 每公升含 2/5＝0.4 mol，B 每公升含 1/10＝0.1 mol，所以 A 的粒子濃度是 B 的 4 倍。A 的絕對溫度則是 B 的 300/400＝3/4，兩個倍率相乘得 4 × 3/4＝3，因此答案把 A 與 B 依序寫成 3：1。</p>
+</div>
+</article>
+<article class="solution" id="04/05" aria-labelledby="heading-04-05">
+<h3 id="heading-04-05">第 05 題　密閉氧氣瓶受熱後的耐壓上限</h3>
+<div class="prose"><p><strong>讀題。</strong> 鋼瓶在 27 ℃ 時內壓為 100 atm，題目給的耐壓上限是 150 atm。找出內壓剛達 150 atm 時的溫度，再判斷超過多少度會超過上限。鋼瓶容積固定，題目也沒描述氣體進出，所以要把 P 和 T 配成一組。</p>
+<p class="answer"><strong>答案（C）177 ℃，超過此溫度就超過題給耐壓。</strong></p>
+<ol>
+<li>題目把氧氣瓶視為密封且體積固定的容器，因此 PV＝nRT 可化為 P₁/T₁＝P₂/T₂。</li>
+<li>初態 P₁＝100 atm、T₁＝27＋273＝300 K。以耐壓 150 atm 作為臨界的 P₂。</li>
+<li>T₂＝300 K × (150/100)＝450 K。換回攝氏為 450－273＝177 ℃。</li>
+</ol>
+<p>壓力由 100 atm 上升到 150 atm，表示絕對溫度變成原來的 1.5 倍。計算過程應先將 27 ℃ 換成 K，最後再轉回題目要求的 ℃。</p>
+<p>也可比較增加量。150 atm 比 100 atm 多 50%，所以要從 300 K 增加 300 K 的 50%，也就是加 150 K。溫差的 150 K 等於 150 ℃，因此從原本 27 ℃ 加上 150 ℃，同樣得到 177 ℃。</p>
+</div>
+</article>
+<details class="guide"><summary>主題觀念</summary>
+<div class="prose"><p>理想氣體遵守 PV＝nRT。遇到壓力比，可以先寫 P＝nRT/V，約掉相同的 R，再逐項比較 n、T、V。密封剛性容器中的氣體若沒有漏失，n 與 V 固定，壓力就與絕對溫度成正比。</p>
+<p>「理想氣體」是一個簡化模型。它保留粒子不停運動、碰撞器壁等特徵，計算時把粒子本身占的空間與粒子間作用力忽略。前面學過的定律，每次先固定兩個量來觀察其餘量的變化。PV＝nRT 將它們寫在同一條式子裡，適合處理同時改變兩三個量的題目。</p>
+</div></details>
+</section>
+<section class="card topic" id="topic-05" aria-labelledby="topic-title-05">
+<h2 class="topic-name" id="topic-title-05">05 道耳頓分壓定律</h2>
+<article class="solution" id="05/01" aria-labelledby="heading-05-01">
+<h3 id="heading-05-01">第 01 題　何種操作維持氧的分壓</h3>
+<div class="prose"><p><strong>讀題。</strong> 容器一開始裝有空氣，五個選項分別描述向其中加氣、抽氣、升溫或縮小容積。題目只問氧的分壓。把每個選項拆成三問。氧的粒子有沒有增減？溫度有沒有改變？體積有沒有改變？</p>
+<p class="answer"><strong>答案（A）定溫、定容下加入少量氦氣。</strong></p>
+<p>氧氣的分壓為 P(O₂)＝n(O₂)RT/V，因此逐一比較氧氣莫耳數、溫度和體積即可。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>操作</th>
+<th>氧的分壓如何改變</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>定溫、定容加入 He</td>
+<td>n(O₂)、T、V 都固定，氧的分壓不變。總壓上升，氧的莫耳分率下降。</td>
+</tr>
+<tr>
+<td>B</td>
+<td>定容升溫</td>
+<td>T 上升，氧的分壓上升。</td>
+</tr>
+<tr>
+<td>C</td>
+<td>定溫縮小容積</td>
+<td>V 減少，氧的分壓上升。</td>
+</tr>
+<tr>
+<td>D</td>
+<td>定溫、定容抽出空氣</td>
+<td>抽出的空氣含氧，使 n(O₂) 減少，氧的分壓下降。</td>
+</tr>
+<tr>
+<td>E</td>
+<td>定溫、定容加入空氣</td>
+<td>加入的空氣含氧，使 n(O₂) 增加，氧的分壓上升。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>以（A）為例，假想原有 1 mol O₂、4 mol 其他氣體，氧占 1/5。若在定溫、定容下多加 5 mol He，總莫耳數變為 10 mol，總壓加倍，氧的莫耳分率降為 1/10。將氧的分率與總壓相乘，便得到原來相同的氧分壓。</p>
+</div>
+</article>
+<article class="solution" id="05/02" aria-labelledby="heading-05-02">
+<h3 id="heading-05-02">第 02 題　混合後會反應的氣體組合</h3>
+<div class="prose"><p><strong>讀題。</strong> 題目問哪組氣體在室溫混合時，無法直接使用原有成分來算總壓。先看混合後的分子是否維持原有種類與數量。物理混合只讓原有粒子一起分布，化學反應會消耗反應物並產生新的成分。</p>
+<p class="answer"><strong>答案（C）NO、O₂。</strong></p>
+<p>將一氧化氮與氧氣在室溫下混合時，會發生反應 2NO＋O₂ → 2NO₂。原有的 NO 與 O₂ 被消耗，同時產生 NO₂，因此直接用原先兩種氣體的量相加求混合後的總壓，會用到錯誤的組成。若已知反應後各成分的實際莫耳數，仍可用理想混合氣體的分壓關係處理該狀態。</p>
+<p>（A）H₂ 與 O₂、（D）CO 與 O₂ 在一般室溫且沒有點火、催化等條件下，可視為混合時未明顯反應。（B）N₂ 與 O₂ 在題設條件下也可作相同處理，所以（E）不成立。</p>
+<p>反應式的係數表示，每消耗 2 mol NO 和 1 mol O₂，生成 2 mol NO₂。這一份反應消耗了 3 mol 原有氣體，同時生成了 2 mol 新氣體。若溫度、體積相同，氣體總莫耳數的變化就會反映在總壓上。混合前的分壓資料必須先按反應重新計算。</p>
+</div>
+</article>
+<article class="solution" id="05/03" aria-labelledby="heading-05-03">
+<h3 id="heading-05-03">第 03 題　氦氧混合氣所需的氧莫耳分率</h3>
+<div class="prose"><p><strong>讀題。</strong> 呼吸的氦氧混合氣總壓是 2 atm，其中氧氣只需貢獻 0.2 atm。題目問氧在混合物的總粒子數裡占多少。總壓和氧分壓已經是同一種單位，可以直接求比。</p>
+<p class="answer"><strong>答案（A）0.10，也就是 10%。</strong></p>
+<ol>
+<li>題目指定呼吸用混合氣的總壓為 2 atm，氧氣分壓要維持 0.2 atm。</li>
+<li>由 P(O₂)＝x(O₂) × P總，得 x(O₂)＝0.2 atm ÷ 2 atm＝0.10。壓力單位約掉，因此莫耳分率沒有單位。</li>
+<li>若混合氣只有 He 和 O₂，則氦的莫耳分率為 0.90，分壓為 1.8 atm，與氧的 0.2 atm 相加得到 2.0 atm。</li>
+</ol>
+<p>原題的「氧氣桶中」依題意是指供應所述氦氧混合氣的氣瓶。計算所需的是呼吸時該混合氣的氧莫耳分率。</p>
+<p>將 0.2/2 的分子、分母都乘以 10，可寫成 2/20＝1/10。想像每 10 個混合氣粒子中平均有 1 個是 O₂ 分子、9 個是 He 原子。這裡的 10% 以粒子數計算，氧分子比氦原子重，按質量計算時會得到另一個比例。</p>
+</div>
+</article>
+<article class="solution" id="05/04" aria-labelledby="heading-05-04">
+<h3 id="heading-05-04">第 04 題　等質量的 O₂ 與 SO₂ 中的 SO₂ 分壓</h3>
+<div class="prose"><p><strong>讀題。</strong> 兩種氣體各 64 g，混合總壓為 600 mmHg，題目要求 SO₂ 自己貢獻的那部分壓力。氣體質量還無法直接表示粒子數，須分別從化學式算出 M，再將 64 g 除以各自的 M。</p>
+<p class="answer"><strong>答案（D）200 mmHg。</strong></p>
+<ol>
+<li>O₂ 的莫耳質量為 32 g/mol，64 g 為 64 ÷ 32＝2 mol。</li>
+<li>SO₂ 的莫耳質量為 32＋2 × 16＝64 g/mol，64 g 為 64 ÷ 64＝1 mol。</li>
+<li>兩種氣體依題意未反應。SO₂ 的莫耳分率為 1/(2＋1)＝1/3，分壓為 (1/3) × 600＝200 mmHg。</li>
+</ol>
+<p>雖然兩者質量相等，SO₂ 的莫耳質量是 O₂ 的兩倍，莫耳數只有一半。用質量分率 1/2 會得到選項（C）的 300 mmHg。</p>
+<p>算出莫耳數後，可想像將 600 mmHg 按每莫耳的貢獻分成 3 等份，每份 200 mmHg。SO₂ 有 1 mol，占一份。O₂ 有 2 mol，占兩份，即 400 mmHg。兩種分壓相加回到 600 mmHg，也能用來核對答案。</p>
+</div>
+</article>
+<article class="solution" id="05/05" aria-labelledby="heading-05-05">
+<h3 id="heading-05-05">第 05 題　等質量 H₂ 與 O₂ 的分壓比</h3>
+<div class="prose"><p><strong>讀題。</strong> 題目沒有給各幾克，只說氫與氧一樣重，並把它們混在同一容器。要算的是分壓的比例，兩者共同的質量以及容器的 V、T 會在比值中約掉。</p>
+<p class="answer"><strong>答案（C）P(H₂)：P(O₂)＝16：1。</strong></p>
+<ol>
+<li>設 H₂ 和 O₂ 各有 m 克。H₂ 的莫耳質量為 2 g/mol，O₂ 為 32 g/mol，故兩者的莫耳數數值分別為 m/2 與 m/32。</li>
+<li>在同一容器中，兩者的 T、V 相同，所以 P(H₂)：P(O₂)＝(m/2)：(m/32)＝16：1。</li>
+<li>質量相等時，較輕的 H₂ 分子數量較多，因此氫分壓較大。題目指定氫在前，寫成 1：16 會顛倒次序。</li>
+</ol>
+<p>可以取方便的數字驗算。若各取 32 g，氫氣有 32/2＝16 mol，氧氣有 32/32＝1 mol。放在同一個空間、處在同一溫度時，每莫耳在理想模型中貢獻同樣的壓力，氫氣的 16 份對氧氣的 1 份，所以是 16：1。</p>
+</div>
+</article>
+<details class="guide"><summary>主題觀念</summary>
+<div class="prose"><p>在理想氣體混合物中，各成分的分壓相加等於總壓。成分 i 的分壓 Pᵢ＝nᵢRT/V＝xᵢP總，莫耳分率 xᵢ＝nᵢ/n總。同一容器中，各成分的分壓比等於各自的莫耳數比。</p>
+<p><strong>分壓與莫耳分率。</strong> 想像一瓶氦氣和氧氣混在一起。兩者的粒子都能到達整個瓶子並撞擊器壁。若只留下氧氣，保持溫度和體積固定，它獨自造成的壓力就是原混合物的氧分壓。若混合物有 1 mol O₂、3 mol He，氧在粒子數中占 1/(1＋3)＝1/4。總壓若為 2 atm，氧就貢獻其中的 1/4，即 0.50 atm。</p>
+</div></details>
+</section>
+<section class="card topic" id="topic-06" aria-labelledby="topic-title-06">
+<h2 class="topic-name" id="topic-title-06">06 排水集氣法與水蒸氣分壓</h2>
+<article class="solution" id="06/01" aria-labelledby="heading-06-01">
+<h3 id="heading-06-01">第 01 題　哪些氣體適合用排水集氣法</h3>
+<div class="prose"><p><strong>讀題。</strong> 從圖可見集氣瓶瓶口朝下，導管伸入水槽，氣泡順著導管進到瓶內。附表有兩列資料，一列比較氣體與空氣的密度，另一列告訴你每公升水可溶多少氣體。判斷這個裝置先看溶解度那一列。</p>
+<p class="answer"><strong>答案（B）、（C）氧氣、氫氣。</strong></p>
+<p>附圖把集氣瓶倒置在水中，讓進入的氣體排出瓶內的水。氣體若容易溶於水，收集過程中會有較多氣體留在水中，使收集量減少。此題主要看表中的對水溶解度，並考慮氣體與水是否反應。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>氣體</th>
+<th style="text-align:right">表列對水溶解度（mL 氣體／1 L 水）</th>
+<th>判斷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>HCl</td>
+<td style="text-align:right">5 × 10⁵</td>
+<td>溶解度很高。</td>
+</tr>
+<tr>
+<td>B</td>
+<td>O₂</td>
+<td style="text-align:right">49</td>
+<td>溶解度低，適合排水收集。</td>
+</tr>
+<tr>
+<td>C</td>
+<td>H₂</td>
+<td style="text-align:right">18.19</td>
+<td>溶解度低，適合排水收集。</td>
+</tr>
+<tr>
+<td>D</td>
+<td>NH₃</td>
+<td style="text-align:right">7 × 10⁵</td>
+<td>溶解度很高。</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Cl₂</td>
+<td style="text-align:right">2260</td>
+<td>溶於水的量較多，且部分會與水反應。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>相對空氣密度用於判斷排空氣集氣的方向。本題的 O₂ 比空氣重，H₂ 比空氣輕，兩者仍都適合排水集氣。</p>
+<p>開始時瓶內充水，從瓶口進入的氣泡往上聚集，水從下方離開，便留下氣體所占的空間。這就是「排水」的意思。以表中氯氣和氧氣比較，1 L 水可溶的氯氣是 2260 mL，而可溶的氧氣是 49 mL。接觸同樣多的水時，氯氣更容易損失在水中。</p>
+</div>
+</article>
+<article class="solution" id="06/02" aria-labelledby="heading-06-02">
+<h3 id="heading-06-02">第 02 題　瓶外水面高 5.44 cm 時的氫氣分壓</h3>
+<div class="prose"><p><strong>讀題。</strong> 溫度 25 ℃、外界 1 atm，水面差是 5.44 cm，且「瓶外高於瓶內」。題目給水蒸氣壓 24 mmHg，要求氫氣自己的分壓。先用外高內低決定總壓加多少，再從總壓扣除 24 mmHg。</p>
+<p class="answer"><strong>答案（C）740 mmHg。</strong></p>
+<ol>
+<li>外水面較高、內水面較低，表示瓶內氣體把水面壓低，瓶內總壓大於 760 mmHg。</li>
+<li>水面高度差為 5.44 cm 水柱＝54.4 mm 水柱，換成等效水銀高度為 54.4 ÷ 13.6＝4.0 mmHg。</li>
+<li>瓶內總壓＝760＋4＝764 mmHg。扣除 25 ℃ 水蒸氣分壓 24 mmHg，得 P(H₂)＝764－24＝740 mmHg。</li>
+</ol>
+<p>若誤把液柱壓減掉，會算成 760－4－24＝732 mmHg，對應選項（A）。</p>
+<p>兩次換算可以寫成 5.44 cm 水柱 × 10 mm/cm＝54.4 mm 水柱，再除以 13.6 變成等效 4.0 mmHg。764 mmHg 包含氫氣和水蒸氣，因此選項（B）的 736 mmHg 少了液面差的 4.0 mmHg 修正。把結果回加水蒸氣分壓，可驗算 740＋24＝764 mmHg。</p>
+</div>
+</article>
+<article class="solution" id="06/03" aria-labelledby="heading-06-03">
+<h3 id="heading-06-03">第 03 題　瓶外水面低 13.6 cm 時的氫氣分壓</h3>
+<div class="prose"><p><strong>讀題。</strong> 25 ℃、外界 1 atm、水蒸氣壓 24 mmHg 和上一題相同。但「瓶外低於瓶內」表示外界大氣的力量較大，瓶內濕氣體總壓要從 760 mmHg 往下調。</p>
+<p class="answer"><strong>答案（B）726 mmHg。</strong></p>
+<ol>
+<li>瓶內水面較高，表示外界大氣壓較大，瓶內總壓應小於 760 mmHg。</li>
+<li>13.6 cm 水柱＝136 mm 水柱，換算為 136 ÷ 13.6＝10 mmHg。</li>
+<li>瓶內總壓為 760－10＝750 mmHg。再扣除水蒸氣分壓，得 P(H₂)＝750－24＝726 mmHg。</li>
+</ol>
+<p>只要先辨認哪一側液面較高，就能決定 10 mmHg 要加或減。最後才扣掉水蒸氣的 24 mmHg。</p>
+<p>13.6 cm 水柱正好相當於 1 cmHg，這一步可口算。由於大氣壓和水蒸氣壓都以 mmHg 表示，還要將 1 cmHg 改成 10 mmHg。至此可一次算 P(H₂)＝760－10－24＝726 mmHg，並驗算 726＋24＋10＝760 mmHg。</p>
+</div>
+</article>
+<article class="solution" id="06/04" aria-labelledby="heading-06-04">
+<h3 id="heading-06-04">第 04 題　由附圖求乾燥氧氣分壓</h3>
+<div class="prose"><p><strong>讀題。</strong> 27 ℃、1 atm 下收集氧氣，題目只說有 6.8 cm 的高度差，哪邊較高要看圖。圖中水槽外側水面在上，瓶內的氣水交界在下，因此是「外高內低」。最後問的是乾燥氧氣的分壓，需從瓶內總壓扣除題給 27 torr。</p>
+<p class="answer"><strong>答案（C）738 torr。</strong></p>
+<ol>
+<li>附圖畫出瓶內液面比槽中的外側液面低。瓶內總壓較大，所以高低差要加到大氣壓。</li>
+<li>6.8 cm 水柱＝68 mm 水柱，除以 13.6 得到等效 5 mm 水銀柱，約為 5 torr。</li>
+<li>瓶內總壓＝760＋5＝765 torr。依題給 27 ℃ 水蒸氣分壓 27 torr，P(O₂)＝765－27＝738 torr。</li>
+</ol>
+<p>選項（B）的 733 torr 是直接以大氣壓扣除水蒸氣壓，漏掉附圖所示的液面差。（A）的 728 torr 則把液柱壓減掉了。</p>
+<p>6.8 cm 水柱恰是 13.6 cm 的一半，所以等效水銀柱為 0.50 cm，也就是 5 mm。瓶內總壓的正負可以先用量級檢查。765 torr 比 760 torr 稍大，符合瓶內較能把水面壓低。扣除水蒸氣後，氧氣分壓 738 torr 則比瓶內總壓小。</p>
+</div>
+</article>
+<article class="solution" id="06/05" aria-labelledby="heading-06-05">
+<h3 id="heading-06-05">第 05 題　濕氫氣換算為乾燥標準狀況的體積</h3>
+<div class="prose"><p><strong>讀題。</strong> 27 ℃ 收得 50 mL 濕氣體，氣壓計量到外界 777 mmHg。同溫水蒸氣壓為 27 mmHg。題目要的是同一批氫氣在 0 ℃、1 atm 下的體積，因此先從原本的混合氣找出氫氣分壓，再進行狀態換算。</p>
+<p class="answer"><strong>答案（C）約 44.9 mL。</strong></p>
+<ol>
+<li>原題提供大氣壓、未給內外水面的高度差。依題目的常用假設，量氣時內外水面已等高，因此瓶內濕氣體總壓為 777 mmHg。</li>
+<li>在 27 ℃ 時扣除水蒸氣分壓，得氫氣分壓 P₁＝777－27＝750 mmHg。氫氣在混合物中可遍布整個 50 mL 的氣體空間，因此以 V₁＝50 mL、T₁＝300 K 描述這份氫氣。</li>
+<li>乾燥後的氫氣改成標準狀況，P₂＝760 mmHg、T₂＝273 K。氫氣莫耳數固定，代入 P₁V₁/T₁＝P₂V₂/T₂。</li>
+<li>V₂＝50 mL × (750/760) × (273/300)≈44.9 mL。壓力從 750 升到 760 mmHg，溫度從 300 降至 273 K，兩項因素都使體積減少，符合結果。</li>
+</ol>
+<p>可將氫氣的兩個狀態排在一起，確認沒有把外界氣壓 777 mmHg 直接填入公式。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>氫氣狀態</th>
+<th style="text-align:right">P（mmHg）</th>
+<th style="text-align:right">V（mL）</th>
+<th style="text-align:right">T（K）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>與水蒸氣混合時</td>
+<td style="text-align:right">750（氫的分壓）</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">300</td>
+</tr>
+<tr>
+<td>乾燥後換算至 STP</td>
+<td style="text-align:right">760</td>
+<td style="text-align:right">待求</td>
+<td style="text-align:right">273</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>因為 P₁/P₂ 的 mmHg、T₂/T₁ 的 K 都會約掉，這題能直接保留 mL。拿掉水蒸氣是在整理出氫氣單獨的資訊，真正用在前後狀態式的是同一份氫氣，所以氫氣的 n 可以約掉。</p>
+</div>
+</article>
+<details class="guide"><summary>主題觀念</summary>
+<div class="prose"><p>倒置集氣瓶中收集到的濕氣體含有目標氣體和水蒸氣。先從液面高低求出瓶內總壓，再扣掉水蒸氣分壓。瓶內液面較低，表示瓶內總壓較高，需在大氣壓上加液柱壓。瓶內液面較高，表示瓶內總壓較低，需在大氣壓上減液柱壓。內外水面等高時，瓶內總壓等於外界大氣壓。</p>
+<p><strong>液面為什麼可以拿來量壓力。</strong> 瓶內外的水從瓶口連通。較強的壓力會把自己這一側的液面往下壓，另一側多出的水柱重量就能抵住兩邊的壓差。因此先找較低的液面，再決定液柱壓相對於大氣壓的正負。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>要找的量</th>
+<th>先看哪個資料</th>
+<th>計算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>液柱壓</td>
+<td>內外水面垂直高度差</td>
+<td>水柱高度先換成 mm，再除以 13.6。</td>
+</tr>
+<tr>
+<td>瓶內濕氣體總壓</td>
+<td>內外水面誰高</td>
+<td>內低用大氣壓加液柱壓，內高用大氣壓減液柱壓。</td>
+</tr>
+<tr>
+<td>氫氣或氧氣的分壓</td>
+<td>題給同溫的水蒸氣壓</td>
+<td>瓶內總壓減去水蒸氣分壓。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>「濕氣體」在這裡表示氣體中混有水蒸氣。「乾燥氧氣的分壓」是問剩下氧氣本身貢獻多少壓力。高度差修正的是瓶內<strong>總壓</strong>，水蒸氣修正的是目標氣體的<strong>分壓</strong>，兩步處理的是不同的量。</p>
+</div></details>
+</section>
+<section class="card topic" id="topic-07" aria-labelledby="topic-title-07">
+<h2 class="topic-name" id="topic-title-07">07 水蒸氣、相對濕度與含液體容器</h2>
+<article class="solution" id="07/01" aria-labelledby="heading-07-01">
+<h3 id="heading-07-01">第 01 題　密閉容器中液體的蒸發平衡</h3>
+<div class="prose"><p><strong>讀題。</strong> 「密閉、定溫、液體蒸發達平衡」表示液體和蒸氣在同一容器中，壓力讀值已穩定。題目問這個飽和蒸氣壓由哪些因素決定，也考你怎麼理解「平衡」。</p>
+<p class="answer"><strong>答案（E）飽和蒸氣壓與液體的存量多寡無關。</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>判斷與理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>錯誤。飽和蒸氣壓隨溫度升高而上升，但一般不與開爾文溫度成正比。</td>
+</tr>
+<tr>
+<td>B</td>
+<td>錯誤。同一溫度下，不同純液體通常有不同的飽和蒸氣壓，因為分子間作用力不同。</td>
+</tr>
+<tr>
+<td>C</td>
+<td>錯誤。同溫下，只要還有液相且達到平衡，容器體積改變會影響達到飽和所需的蒸氣量，飽和蒸氣壓仍相同。</td>
+</tr>
+<tr>
+<td>D</td>
+<td>錯誤。動態平衡時，蒸發與凝結速率相等，而且兩者都持續發生。</td>
+</tr>
+<tr>
+<td>E</td>
+<td>正確。只要同一種純液體在同溫下仍有液相與蒸氣共存，改變剩餘液體量不會改變飽和蒸氣壓。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>若容器擴大到所有液體都蒸發，實際蒸氣壓可能低於該溫度的飽和蒸氣壓。</p>
+<p>例如在同一溫度下，假想把容器的氣相空間由 1 L 放大到 2 L。剛放大時，同樣多的蒸氣分散到更大的空間，分壓會下降。只要仍有液體，就會繼續蒸發，直至恢復同樣的飽和蒸氣壓。末態的氣相空間較大，需要較多水蒸氣分子才能達到相同壓力，剩下的液體會比較少。</p>
+</div>
+</article>
+<article class="solution" id="07/02" aria-labelledby="heading-07-02">
+<h3 id="heading-07-02">第 02 題　升溫為何使蒸氣壓上升</h3>
+<div class="prose"><p><strong>讀題。</strong> 這題要解釋為什麼同一種液體在較高溫時，達平衡的蒸氣壓較高。要觀察的是液面上方的氣相，以及分子如何離開和回到液面。</p>
+<p class="answer"><strong>答案（D）分子平均動能增加，蒸發速率加快。</strong></p>
+<ol>
+<li>溫度提高，液體分子的平均動能增加，能克服分子間吸引、離開液面的分子比例變高。</li>
+<li>升溫後，蒸發一開始比凝結快，氣相分子增多。隨著蒸氣變密，凝結速率也上升，直到與蒸發速率相等。</li>
+<li>新的平衡溫度較高，平衡時的蒸氣壓也較高。</li>
+</ol>
+<p>（A）把液態粒子彼此碰撞當成蒸氣壓增加的原因。（B）把分子比較容易離開液面誤解成能量門檻提高。（C）把分子動能上升誤解成同種分子間的吸引力本身變小。（E）的熱膨脹也無法說明蒸發與凝結達到新平衡的過程。</p>
+<p>可把離開液面比作分子需要跨過一道能量門檻。即使在同一溫度，各分子的動能也有大有小。溫度上升後，跨得過去的分子比例變大。等到氣相的分子足夠多、凝結速率也追上蒸發速率時，又有新的平衡。</p>
+</div>
+</article>
+<article class="solution" id="07/03" aria-labelledby="heading-07-03">
+<h3 id="heading-07-03">第 03 題　由蒸氣壓曲線找正常沸點最低的液體</h3>
+<div class="prose"><p><strong>讀題。</strong> 附圖的縱軸是蒸氣壓，橫軸是溫度。要比較「達到同一壓力需要幾度」，所以要沿著一條水平線讀三條曲線。找到了三個交點，再比較它們在橫軸上的位置。</p>
+<p class="answer"><strong>答案（A）液體 A。</strong></p>
+<ol>
+<li>正常沸點是液體的飽和蒸氣壓達到 1 atm（760 torr）時的溫度。</li>
+<li>讀圖時，可想像在縱軸 1 atm 的高度畫一條水平線。每條曲線到達同一蒸氣壓的位置，往下讀橫軸就是其沸點。</li>
+<li>依圖示，曲線 A 達到相同蒸氣壓所需的溫度最低，B 次之，C 最高，因此正常沸點最低的是 A。</li>
+</ol>
+<p>附圖呈現的是曲線相對位置，足以按題意比較高低。若要讀出幾度沸騰，還需要圖上的數值刻度。</p>
+<p>也可以固定一個溫度，直著看三條曲線。圖中 A 的蒸氣壓較高，表示加熱到相同溫度時，它較接近 1 atm。水平讀回去時，A 最早在左側達到設定的壓力，C 需要加熱到最右邊才達到同一壓力。</p>
+</div>
+</article>
+<article class="solution" id="07/04" aria-labelledby="heading-07-04">
+<h3 id="heading-07-04">第 04 題　18 g 水在 8.2 L 真空容器中的平衡壓力</h3>
+<div class="prose"><p><strong>讀題。</strong> 真空容器原本沒有空氣，放進 18 g 的水並保持 100 ℃，問題是平衡後容器內的壓力。先確認水是否會蒸發完，才知道該用「所有水的莫耳數」算壓力，還是直接用飽和蒸氣壓。</p>
+<p class="answer"><strong>答案（D）1.00 atm。</strong></p>
+<ol>
+<li>18 g 水約為 1.00 mol，100 ℃ 約為 373 K。先假設水全變成蒸氣，忽略液體體積，以氣體方程式得 P全汽化＝1.00 × 0.082 × 373 ÷ 8.2＝3.73 atm。</li>
+<li>水的正常沸點是 100 ℃，所以水在此溫度的飽和蒸氣壓為 1.00 atm。剛才的 3.73 atm 高於飽和蒸氣壓，代表水量足以讓蒸氣達到飽和並留下液態水。</li>
+<li>以飽和蒸氣壓反算，氣相約有 n＝1.00 × 8.2/(0.082 × 373)≈0.268 mol，相當於約 4.83 g。原本有 18 g，因此平衡時確實還有液態水。</li>
+<li>起初容器為真空，平衡後的氣相只有水蒸氣，故總壓等於水蒸氣分壓 1.00 atm。</li>
+</ol>
+<p>選項（A）的 3.73 atm 是檢查是否會達到飽和的試算值。若試算值低於飽和蒸氣壓，才會有水全蒸發且蒸氣未飽和的情形。</p>
+<p>可將約 4.83 g 想成「讓這個空間裡的水蒸氣達到飽和所需的水量」。本題給 18 g，比所需量多，因此多出的約 13.2 g 留在液相。若同條件下只有 2 g 水，少於達到飽和所需的量，全部蒸發後的壓力仍低於 1 atm。這個比較有助於分辨什麼時候 PV＝nRT 裡的 n 可以用題給的全部水量。</p>
+</div>
+</article>
+<article class="solution" id="07/05" aria-labelledby="heading-07-05">
+<h3 id="heading-07-05">第 05 題　由相對濕度求 82.0 L 空氣中的水蒸氣質量</h3>
+<div class="prose"><p><strong>讀題。</strong> 題目給 27 ℃、相對濕度 60.0%、空氣體積 82.0 L，並給這一題要用的飽和蒸氣壓 30 mmHg。要求空氣中水蒸氣的克數，依序找「實際水蒸氣分壓、莫耳數、質量」。</p>
+<p class="answer"><strong>答案（A）約 1.42 g。</strong></p>
+<ol>
+<li>使用原題給的數據，27 ℃ 的飽和蒸氣壓取 30 mmHg。相對濕度 60.0% 代表水蒸氣分壓為 0.600 × 30＝18.0 mmHg。</li>
+<li>換算成 18.0/760 atm，並使用 V＝82.0 L、T＝27＋273＝300 K。水蒸氣的莫耳數為 n＝(18.0/760) × 82.0/(0.082 × 300)≈0.07895 mol。</li>
+<li>水的莫耳質量約為 18.0 g/mol，所以 m＝0.07895 × 18.0≈1.42 g。</li>
+</ol>
+<p>水蒸氣可遍布整個 82.0 L。60.0% 乘在飽和蒸氣壓上，用來得出實際分壓。</p>
+<p>把 100% 想成這個溫度下的飽和狀態。同溫、同體積時，P＝nRT/V，水蒸氣分壓占飽和值的 60%，水蒸氣莫耳數也占飽和時的 60%。在這個 82.0 L 空間，飽和時約有 1.42 ÷ 0.600＝2.37 g 水蒸氣，乘回 0.600 即得到題目要求的 1.42 g。</p>
+<p>同為 27 ℃，本題採題給的 30 mmHg。第 06 主題另有題目給 27 mmHg，答題時要用各題自己的已知值。</p>
+</div>
+</article>
+<details class="guide"><summary>主題觀念</summary>
+<div class="prose"><p>當純液體與其蒸氣在固定溫度下達到平衡，蒸氣所施的壓力等於該溫度的飽和蒸氣壓。若液體全部蒸發仍達不到這個分壓，蒸氣為未飽和。相對濕度是當時水蒸氣分壓除以同溫度的飽和蒸氣壓，再乘上 100%。</p>
+<p>可以從一個有點水的密封空瓶想像。起初瓶內水蒸氣很少，離開液面的分子比回到液面的多，所以蒸氣漸多。只要最後還有液態水，水蒸氣就能增加到蒸發與凝結同樣快。此時蒸氣分壓穩定下來，叫作水在這個溫度的飽和蒸氣壓。如果瓶內水太少，先蒸發完了，水蒸氣分壓便有可能達不到該值。</p>
+<p>蒸發發生在液體表面，在室溫也能發生。液體沸騰時，蒸氣泡能在液體內部形成、長大。判斷沸騰，要比較飽和蒸氣壓和外壓。外壓為 1 atm 時的沸騰溫度稱為正常沸點。</p>
+</div></details>
+</section>
+<section class="card topic" id="topic-08" aria-labelledby="topic-title-08">
+<h2 class="topic-name" id="topic-title-08">08 壓力計與壓力單位</h2>
+<article class="solution" id="08/01" aria-labelledby="heading-08-01">
+<h3 id="heading-08-01">第 01 題　氣體壓力的微觀來源</h3>
+<div class="prose"><p><strong>讀題。</strong> 題目用五個選項描述氣體壓力可能從哪裡來。把「氣體壓力」想成容器壁受到了什麼作用，然後判斷哪個過程會把力傳給器壁。</p>
+<p class="answer"><strong>答案（C）氣體粒子撞擊器壁。</strong></p>
+<ol>
+<li>氣體粒子不斷運動，撞擊器壁並反彈時，粒子的動量改變，同時對器壁施力。</li>
+<li>許多粒子持續撞壁，形成可測得的平均作用力。將作用力除以面積，就得到氣體的壓力。</li>
+<li>粒子相互碰撞會改變個別粒子的運動，但測得的器壁壓力直接來自粒子對器壁的撞擊。體積與分子間作用力可影響實際氣壓，單憑這些因素無法解釋器壁如何受力。</li>
+</ol>
+<p>想像用同一個球反覆丟向牆面。一次碰撞時間很短，但若有很多球一刻不停地撞牆，牆面就持續受到力。氣體粒子的撞擊也是如此，用「在一段時間內的平均力」便能描述這些快速又零散的撞擊。</p>
+<p>（A）大氣的「排斥力」沒有指明力如何傳到器壁。（B）的體積只是可用空間大小。（D）的粒子互撞發生在氣體內部。（E）的分子間吸引影響真實氣體的運動，器壁直接感受到的仍是撞壁的結果。</p>
+</div>
+</article>
+<article class="solution" id="08/02" aria-labelledby="heading-08-02">
+<h3 id="heading-08-02">第 02 題　哪個壓力相當於 1 atm</h3>
+<div class="prose"><p><strong>讀題。</strong> 五個選項分別用力除以面積、液柱高度和不同的壓力單位表示。可先記住 1 atm 的常用換算，再把不熟的選項換成 mmHg、Pa 或 atm 來比。</p>
+<p class="answer"><strong>答案（C）76 cmHg。</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>換算或判斷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1 N/m²＝1 Pa，遠小於 101325 Pa。</td>
+</tr>
+<tr>
+<td>B</td>
+<td>760 mm 水柱的壓力約為 760 ÷ 13.6≈55.9 mmHg。</td>
+</tr>
+<tr>
+<td>C</td>
+<td>76 cmHg＝760 mmHg，等於題目所用的 1 atm。</td>
+</tr>
+<tr>
+<td>D</td>
+<td>10⁵ hPa＝10⁷ Pa。1 atm 約為 10⁵ Pa，這裡的 Pa 與 hPa 相差 100 倍。</td>
+</tr>
+<tr>
+<td>E</td>
+<td>76 torr＝0.1 atm。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>帶有液柱的單位要同時看液體種類和高度。水柱與水銀柱即使同高，壓力也因密度而異。</p>
+<p>選項（C）的 76 cmHg 中，Hg 表示液體是水銀。把高度 76 cm 乘以 10，就得到基準值 760 mmHg。選項（B）的 760 後面接的是 mmH₂O，水的密度較小，同樣 760 mm 的水柱在底部造成的壓力遠比水銀柱小。</p>
+</div>
+</article>
+<article class="solution" id="08/03" aria-labelledby="heading-08-03">
+<h3 id="heading-08-03">第 03 題　將 911.7 hPa 換算成 torr</h3>
+<div class="prose"><p><strong>讀題。</strong> 氣象報告給 911.7 hPa，選項使用 N/m²、mmHg、cmHg、torr 和 atm。可選一條完整的換算路徑，例如 hPa → atm → torr。每一步都寫明要換到什麼單位。</p>
+<p class="answer"><strong>答案（D）約 684 torr。</strong></p>
+<ol>
+<li>因為 1 hPa＝100 Pa，911.7 hPa＝91170 Pa＝91170 N/m²。選項（A）少乘了 100。</li>
+<li>用 1 atm＝1013.25 hPa，得 P＝911.7/1013.25≈0.8998 atm，約 0.900 atm。</li>
+<li>乘上每大氣壓的 760 torr，得 0.8998 × 760≈683.8 torr，四捨五入為 684 torr。這也約為 684 mmHg 或 68.4 cmHg。</li>
+</ol>
+<p>用換算因子可以一次寫出 911.7 hPa × (1 atm/1013.25 hPa) × (760 torr/1 atm)。hPa 和 atm 逐一消掉，只留下 torr。911.7 大約是 1013.25 的九成，答案也應約為 760 torr 的九成，因此 684 torr 合理。換成 cmHg 時還要除以 10，所以（C）的 72 cmHg 也不相符。</p>
+</div>
+</article>
+<article class="solution" id="08/04" aria-labelledby="heading-08-04">
+<h3 id="heading-08-04">第 04 題　開口端的水銀比氣體端高 15 cm</h3>
+<div class="prose"><p><strong>讀題。</strong> 開口端接觸 760 mmHg 的大氣，液面比氣體端高 15 cm。要先求出氣體壓力，再判斷如果用閉口式壓力計量同樣的氣體，液面差會是多少。題目交換的是用來比較的參照端。</p>
+<p class="answer"><strong>答案（D）改用閉口式壓力計時，水銀柱高度差為 910 mm。</strong></p>
+<ol>
+<li>開口端液面高、氣體端液面低，表示氣體把水銀壓向開口端，因此氣體壓力大於大氣壓。</li>
+<li>兩端水銀柱的垂直差為 15 cm＝150 mm，故 P氣＝760＋150＝910 mmHg。此結果也排除（A）、（B）、（C）的氣壓數值。</li>
+<li>若同一壓力的氣體改用閉口式壓力計，封閉端近似真空，兩端壓差為 910－0＝910 mmHg，對應水銀面高度差 910 mm。</li>
+</ol>
+<p>（E）的 610 mm 來自把 150 mmHg 從大氣壓減掉，和題目給的液面高低方向相反。</p>
+<p>把兩次量測分開看。原來量到的 15 cm，代表氣體壓力比大氣壓多 150 mmHg。氣體本身已有 910 mmHg。改用真空端後，參照壓力由 760 mmHg 變成 0，所以壓差直接變成 910 mmHg，水銀高低差相應為 910 mm。開口式和閉口式的液面差不同，氣體的壓力讀值相同。</p>
+</div>
+</article>
+<article class="solution" id="08/05" aria-labelledby="heading-08-05">
+<h3 id="heading-08-05">第 05 題　由閉口式改為開口式時的水銀高度</h3>
+<div class="prose"><p><strong>讀題。</strong> 圖中左管接氣體、右管上方是真空，兩側刻度是 20 cm 和 60 cm。改為開口式後，左邊仍是待測氣體，右邊變成外界大氣。題目同時要你找出哪邊液面較高，以及高多少。</p>
+<p class="answer"><strong>答案（C）左端高於右端 36 cm。</strong></p>
+<ol>
+<li>附圖的左端接氣體，水銀面刻度為 20 cm。右端封閉且為真空，水銀面刻度為 60 cm。兩面垂直高度差為 60－20＝40 cm，因此氣體壓力為 40 cmHg。</li>
+<li>右端改為開口後承受 1 atm＝76 cmHg。題目按重新量測同一氣體壓力處理，取左端仍為 40 cmHg。右端比左端多 76－40＝36 cmHg。</li>
+<li>右端壓力較大，會將右端水銀面壓得較低，所以左端比右端高 36 cm。</li>
+</ol>
+<p>原圖的 40 cm 用來求氣體本身的壓力。改為開口式後，液面差對應的是大氣壓與氣體壓力之差。</p>
+<p>可以把「哪邊較高」和「兩邊差多少」分開算。因為 76 cmHg 大於 40 cmHg，右端壓力較強、右端液面較低，排除右端較高或等高的選項。再用 76－40 得到 36 cm，排除使用原高度差 40 cm 的選項。20 cm、60 cm 是各液面對同一基準的讀數，第一次算壓差時必須先相減。</p>
+</div>
+</article>
+<details class="guide"><summary>主題觀念</summary>
+<div class="prose"><p>U 形壓力計的液面較低一側承受較大壓力，兩端的壓力差等於液柱壓。開口端承受大氣壓，抽成真空的閉口端則近似 0。量水銀高度差時，以兩側液面作垂直相減。</p>
+<p>把 U 形管當成比較兩端壓力的工具。底部的液體相通，所以一側被壓低時，另一側會升高。液面高度差只告訴你兩端的<strong>差值</strong>。其中一端若通大氣，就用已知的大氣壓當參照。封閉端若為真空，任何高於 0 的氣體壓力都會將它自己那側的液面往下壓。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>壓力計的參照端</th>
+<th>氣體端液面</th>
+<th>讀值方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>開口端，承受大氣壓</td>
+<td>低於開口端</td>
+<td>氣體壓力＝大氣壓＋液柱壓。</td>
+</tr>
+<tr>
+<td>開口端，承受大氣壓</td>
+<td>高於開口端</td>
+<td>氣體壓力＝大氣壓－液柱壓。</td>
+</tr>
+<tr>
+<td>開口端，承受大氣壓</td>
+<td>兩端等高</td>
+<td>氣體壓力＝大氣壓。</td>
+</tr>
+<tr>
+<td>閉口端且為真空</td>
+<td>低於真空端</td>
+<td>氣體壓力＝液柱壓。</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div></details>
+</section>
+<section class="card topic" id="topic-09" aria-labelledby="topic-title-09">
+<h2 class="topic-name" id="topic-title-09">09 真實氣體與理想氣體</h2>
+<article class="solution" id="09/01" aria-labelledby="heading-09-01">
+<h3 id="heading-09-01">第 01 題　同種氣體在哪種條件下最接近理想</h3>
+<div class="prose"><p><strong>讀題。</strong> 題目用的是「同一種氣體」，所以粒子種類相同。比較時看壓力與溫度兩欄就好，找壓力低且溫度高的組合。</p>
+<p class="answer"><strong>答案（A）低壓、高溫。</strong></p>
+<ol>
+<li>低壓下，氣體粒子平均距離較大，粒子本身體積相對於氣體所占總體積的比例較小，粒子間作用力的影響也減弱。</li>
+<li>高溫下，粒子的平均平動動能較大，分子間吸引對運動與氣體性質的相對影響較小。</li>
+<li>（A）同時具備這兩項條件。（B）高壓、低溫較容易偏離理想行為。（C）保留高壓的影響，（D）保留低溫的影響，（E）常溫、常壓則沒有（A）兩項條件的組合。</li>
+</ol>
+<p>低壓時可想成相同數目的粒子分散到較大的容器，彼此較少靠近。高溫則表示平均平動動能較高，粒子比較不容易被彼此的吸引力牽制。分別想通這兩個理由，就能在遇到（C）和（D）時看出它們各少了哪項有利條件。</p>
+</div>
+</article>
+<article class="solution" id="09/02" aria-labelledby="heading-09-02">
+<h3 id="heading-09-02">第 02 題　理想氣體的基本假設</h3>
+<div class="prose"><p><strong>讀題。</strong> 這題在辨認模型「保留了什麼、忽略了什麼」。理想粒子仍要能運動與撞壁，因此需要質量。粒子大小和碰撞以外的作用力可以在這個簡化模型中忽略。</p>
+<p class="answer"><strong>答案（A）理想氣體的分子間無作用力。</strong></p>
+<ul>
+<li>（A）正確。理想模型把碰撞以外的分子間作用力視為零。</li>
+<li>（B）錯誤。真實氣體接近理想的程度會受溫度、壓力與氣體種類影響。氫氣在某些條件下接近理想，無法據此指定它在所有情況下最理想。</li>
+<li>（C）錯誤。理想模型忽略分子間吸引，本身沒有液化的機制。真實氣體則可在合適溫度與壓力下液化。</li>
+<li>（D）錯誤。模型把分子視為有質量、體積可忽略的粒子。</li>
+<li>（E）錯誤。理想氣體粒子仍有質量，才能以其運動與碰壁來描述氣體壓力。</li>
+</ul>
+<p>質量回答「粒子有多重」，體積回答「粒子占多少空間」。兩個概念可以分開處理。把粒子的位置想成一個有質量的小點，便能保留它運動造成的動量，同時在計算氣體體積時忽略粒子自身大小。這也能幫你同時判斷（D）、（E）。</p>
+</div>
+</article>
+<article class="solution" id="09/03" aria-labelledby="heading-09-03">
+<h3 id="heading-09-03">第 03 題　比較五種氣體條件的理想程度</h3>
+<div class="prose"><p><strong>讀題。</strong> 這題同時改了氣體種類、絕對溫度和壓力。先把所有溫度換成 K，再找同時低壓、粒子間作用力較弱的選項。最接近的兩項都是氦，剩下只需要比較溫度。</p>
+<p class="answer"><strong>答案（C）100 ℃、0.1 atm 的 He。</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>絕對溫度及壓力</th>
+<th>比較理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>He，300 K、0.1 atm</td>
+<td>與 C 同氣體、同低壓，溫度較低。</td>
+</tr>
+<tr>
+<td>B</td>
+<td>O₂，273 K、1 atm</td>
+<td>壓力較高，氣體分子間作用力也比 He 顯著。</td>
+</tr>
+<tr>
+<td>C</td>
+<td>He，373 K、0.1 atm</td>
+<td>He 的粒子小、作用力弱，這組同時具有低壓與高溫。</td>
+</tr>
+<tr>
+<td>D</td>
+<td>CO₂，298 K、1 atm</td>
+<td>壓力較高，氣體分子間作用力也比 He 顯著。</td>
+</tr>
+<tr>
+<td>E</td>
+<td>N₂，100 K、10 atm</td>
+<td>低溫且高壓，兩項條件都讓真實氣體效應更顯著。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>最容易混淆的是（A）與（C）。100 ℃ 約為 373 K，比 300 K 高，同種氣體在相同低壓下以（C）較接近理想。</p>
+<p>將（A）的 300 K 換回攝氏，得到約 27 ℃。因此這兩組氦氣是在同樣 0.1 atm 下比較約 27 ℃ 與 100 ℃，可以用高溫較接近理想來判斷。（E）的 100 已經明寫是 K，換回攝氏約 −173 ℃，同時又有 10 atm 的高壓。</p>
+</div>
+</article>
+<article class="solution" id="09/04" aria-labelledby="heading-09-04">
+<h3 id="heading-09-04">第 04 題　理想氣體與真實氣體的比較</h3>
+<div class="prose"><p><strong>讀題。</strong> 題目要求選三項。可以先逐項看它是在描述理想模型的假設、理想氣體遵守的公式，還是在判斷哪種真實氣體比較接近模型。前兩類可直接用模型定義，第三類要看分子間作用力。</p>
+<p class="answer"><strong>答案（A）、（B）、（D）。</strong></p>
+<ul>
+<li>（A）正確。理想模型忽略粒子間作用力，粒子本身體積視為零。</li>
+<li>（B）正確。理想氣體的壓力、體積、莫耳數和溫度遵守 PV＝nRT。</li>
+<li>（C）錯誤。較高的液化溫度通常反映粒子間吸引較強，容易使氣體偏離理想。分子量也無法單獨用來判定偏差大小。</li>
+<li>（D）正確。在可比較的溫度、壓力下，分子間吸引越小，通常越接近忽略作用力的理想模型。</li>
+<li>（E）錯誤。水分子具極性，彼此能形成氫鍵。氮分子為非極性，分子間吸引較弱，在一般可比較的氣態條件下通常較接近理想氣體。</li>
+</ul>
+<p>可以把「容易液化」和粒子彼此吸引連起來。當氣體冷卻，粒子運動減弱。若相互吸引較強，較容易聚集成液體，真實行為與忽略吸引力的模型差異也較大。因此（C）把較高液化溫度和較小偏差連在一起，方向錯了。核對可選的項目後恰有（A）、（B）、（D）三項。</p>
+</div>
+</article>
+<article class="solution" id="09/05" aria-labelledby="heading-09-05">
+<h3 id="heading-09-05">第 05 題　理想氣體粒子模型的假設</h3>
+<div class="prose"><p><strong>讀題。</strong> 原題提到克勞修斯的理想氣體粒子模型，問哪些敘述符合模型。依序檢查粒子大小、質量、碰撞方式、粒子間作用力及個別速率。尤其要分清「所有粒子的平均」與「每一顆粒子的數值」。</p>
+<p class="answer"><strong>答案（A）、（C）、（D）。</strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>判斷與理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>正確。粒子本身體積相對於氣體所占的容器空間可忽略。</td>
+</tr>
+<tr>
+<td>B</td>
+<td>錯誤。粒子具有質量，能以質量和速率描述其動量與動能。</td>
+</tr>
+<tr>
+<td>C</td>
+<td>正確。粒子間的碰撞視為彈性碰撞，碰撞前後的總動能守恆。</td>
+</tr>
+<tr>
+<td>D</td>
+<td>正確。忽略粒子在碰撞以外的彼此作用力。</td>
+</tr>
+<tr>
+<td>E</td>
+<td>錯誤。同一溫度下，粒子速率仍有分布，碰撞也會改變個別粒子的速率。溫度決定的是平均平動動能。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>彈性碰撞可以在粒子之間轉移動能。兩個粒子碰撞前後的總動能相同，個別粒子的動能可以變化。</p>
+<p>想像兩顆質量相同的小球正面碰撞。若一顆原本在動，另一顆原本靜止，在理想彈性碰撞的例子裡，第一顆可以停下，第二顆則以第一顆原先的速率離開。總動能一樣，每顆小球的速率卻變了。這個例子同時說明（C）的彈性碰撞，以及（E）所稱每個粒子速率都相同為什麼不成立。</p>
+</div>
+</article>
+<details class="guide"><summary>主題觀念</summary>
+<div class="prose"><p>理想氣體模型忽略粒子本身的體積和粒子間的作用力，保留粒子的質量及運動，並假設碰撞為彈性碰撞。低壓讓粒子彼此較遠，高溫提高粒子的平均平動動能，通常都會讓真實氣體較接近理想氣體。</p>
+<p>「接近理想」表示用 PV＝nRT 算出的值和實際測量較接近。想像固定粒子數的氣體受到壓縮，空間越小，粒子本身占掉的空間就越值得考慮。若再冷卻，粒子平均動能較小，分子間吸引也更能影響它們的運動。比較時可以先問兩件事。粒子擠不擠？粒子的動能是否足以讓分子間吸引的相對影響較小？</p>
+</div></details>
+</section>
+      <details class="card basics">
+        <summary>從零開始</summary>
+        <div class="prose"><p>本詳解依原講義順序編排，每個主題 5 題，共 45 題。第一次學氣體定律，可以從下面的入門觀念開始。做題時先讀「讀題」，試著說出題目給了什麼、要找什麼，再看答案與推導。複習時可用原講義的主題和題號對照答案速查表。</p>
+<h3>看不見的粒子和看得見的量</h3>
+<p>可以把一瓶氣體想成許多四處飛動的粒子。氦氣 He 的粒子是一個個氦原子。氧氣 O₂ 的每個粒子是由兩個氧原子組成的分子，下標 ₂ 表示每個分子裡有兩個原子。若有 10 個 O₂ 分子，就是 10 個氣體粒子、共 20 個氧原子。題目問「粒子數」時，先辨認它正在數哪一種粒子。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>符號</th>
+<th>意義</th>
+<th>題目會用到的單位或寫法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>壓力。牆每單位面積平均受到多大的力。</td>
+<td>atm、Pa、hPa、mmHg、torr</td>
+</tr>
+<tr>
+<td>V</td>
+<td>體積。氣體能分布的空間。氣體會散布到整個可用空間。</td>
+<td>L、mL。1 L＝1000 mL。</td>
+</tr>
+<tr>
+<td>n</td>
+<td>莫耳數。用來表示有多少個指定的粒子。</td>
+<td>1 mol 約含 6.02 × 10²³ 個粒子，像「1 打」代表 12 個。</td>
+</tr>
+<tr>
+<td>T</td>
+<td>絕對溫度，數值越大，粒子的平均平動動能越大。</td>
+<td>K。平動動能是粒子移動時具有的動能。</td>
+</tr>
+<tr>
+<td>m</td>
+<td>質量。氣體有質量，1 mol 的不同氣體可以有不同質量。</td>
+<td>g</td>
+</tr>
+<tr>
+<td>M</td>
+<td>莫耳質量。1 mol 物質有幾克。</td>
+<td>g/mol。例如 O₂ 的 M 約為 2 × 16＝32 g/mol。</td>
+</tr>
+<tr>
+<td>ρ</td>
+<td>密度。把質量除以體積，得到每單位體積的質量，公式為 ρ＝m/V。</td>
+<td>g/L、g/mL</td>
+</tr>
+<tr>
+<td>R</td>
+<td>氣體常數。把 P、V、n、T 連起來的比例常數。</td>
+<td>壓力用 atm、體積用 L 時，取 R＝0.082 L·atm/(mol·K)。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>克數怎麼換成莫耳數。</strong> 例如 16 g O₂，每 1 mol 重 32 g，所以 16 g ÷ (32 g/mol)＝0.50 mol，這就是 n＝m/M。反過來，0.50 mol O₂ × 32 g/mol＝16 g，這就是 m＝nM。混合氣體的分壓和粒子數都會用到這種換算。</p>
+<h3>氣體公式的讀法</h3>
+<ul>
+<li><strong>字母緊靠表示相乘。</strong> PV 是 P × V。PV＝nRT 表示「壓力乘體積＝莫耳數乘氣體常數乘絕對溫度」。例如要找 P，兩邊都除以 V，就得到 P＝nRT/V。</li>
+<li><strong>下標用來分辨狀態。</strong> 如果題目描述玻璃瓶加熱前後，P₁、V₁、T₁ 是加熱前的量，P₂、V₂、T₂ 是加熱後的量。列式前可先寫成前後兩行，避免把初溫和末溫填反。</li>
+<li><strong>正比與反比的意思。</strong> A 與 B 成正比時，B 變成 2 倍，A 也變成 2 倍。若兩者成反比，B 變成 2 倍，A 變成 1/2。用氣體定律判斷正比或反比時，要先確認題目固定了哪些量。</li>
+<li><strong>比與增加率的意思。</strong> 題目問 A：B，A 寫前面。由 40 增到 50，增加量為 10，增加率為 10 ÷ 40＝25%。百分率的分母是起始值。</li>
+<li><strong>約分可以幫你檢查單位。</strong> 例如 600 mL ÷ 300 mL＝2，兩個 mL 會約掉。若計算 600 mL ÷ 0.300 L，要先統一單位，再得出相同的比值。</li>
+</ul>
+<h3>作答前的單位換算</h3>
+<ul>
+<li><strong>攝氏溫度轉成開爾文。</strong> 本講義取 T(K) ≈ t(℃) ＋ 273，例如 27 ℃ 約為 300 K。溫差 10 ℃ 等於溫差 10 K，但比較倍數要用 K。以 27 ℃ 升至 57 ℃ 為例，溫度比是 330/300＝1.10。</li>
+<li><strong>壓力的常用關係。</strong> 1 atm＝760 mmHg＝76 cmHg＝760 torr＝101.325 kPa＝1013.25 hPa。1 Pa＝1 N/m²，1 hPa＝100 Pa。</li>
+<li><strong>水柱換成水銀柱。</strong> 本講義取水銀密度約為水的 13.6 倍。相同的壓力差需要較高的水柱，所以水柱高度除以 13.6，才得到等效水銀柱高度。例如 13.6 cm 水柱相當於 1.00 cmHg，也就是 10.0 mmHg。</li>
+<li><strong>標準狀況。</strong> 本講義的標準狀況（STP）為 0 ℃、1 atm。用理想氣體方程式計算，1 mol 氣體在此條件下約占 22.4 L。</li>
+</ul>
+<h3>怎麼從題目選公式</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>
+<thead>
+<tr>
+<th>讀到的條件</th>
+<th>先想哪個量固定</th>
+<th>可用的關係</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>密閉、定溫，體積改變</td>
+<td>n、T 固定</td>
+<td>P₁V₁＝P₂V₂</td>
+</tr>
+<tr>
+<td>同一份氣體，定壓加熱</td>
+<td>n、P 固定</td>
+<td>V₁/T₁＝V₂/T₂</td>
+</tr>
+<tr>
+<td>同一份氣體，鋼瓶體積固定</td>
+<td>n、V 固定</td>
+<td>P₁/T₁＝P₂/T₂</td>
+</tr>
+<tr>
+<td>同溫、同壓，比較兩份氣體</td>
+<td>T、P 相同</td>
+<td>V 與 n 成正比</td>
+</tr>
+<tr>
+<td>同一份氣體，P、V、T 都可能變</td>
+<td>n 固定</td>
+<td>P₁V₁/T₁＝P₂V₂/T₂</td>
+</tr>
+<tr>
+<td>加氣、放氣、混合或分裝</td>
+<td>n 可能改變</td>
+<td>用 PV＝nRT 分別算各份，再比較或加減莫耳數</td>
+</tr>
+<tr>
+<td>題目問混合氣體中某個成分</td>
+<td>分清總壓與分壓</td>
+<td>成分分壓＝該成分莫耳分率 × 總壓</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>「密閉」指沒有物質進出，幫你判斷莫耳數。「剛性」或「容積固定」才表示體積不易改變。密閉的活塞可以移動，因此氣體莫耳數固定，體積仍可能改變。</p>
+</div>
+      </details>
+    </div>
+  </main>
+  <script>
+    const picker = document.getElementById('picker');
+    const topicSelect = document.getElementById('topic');
+    const questionSelect = document.getElementById('question');
+    const answers = document.getElementById('answers');
+    const answerToggle = document.getElementById('answer-toggle');
+    const selectionStatus = document.getElementById('selection-status');
+    const topics = document.querySelectorAll('.topic');
+    const questions = document.querySelectorAll('.solution');
+    const firstQuestion = questions[0];
+    let activeQuestion = firstQuestion;
+
+    function renderLocation(announce = false) {
+      const hash = window.location.hash.slice(1);
+      const showAnswers = hash === 'answers';
+      const targetId = showAnswers ? history.state?.question : hash;
+      const target = document.getElementById(targetId ?? '');
+      activeQuestion = target?.classList.contains('solution') ? target : firstQuestion;
+
+      const [topic, question] = activeQuestion.id.split('/');
+      topicSelect.value = topic;
+      questionSelect.value = question;
+      for (const section of topics) section.hidden = showAnswers || section.id !== 'topic-' + topic;
+      for (const article of questions) article.hidden = article !== activeQuestion;
+      answers.hidden = !showAnswers;
+      answerToggle.setAttribute('aria-expanded', String(showAnswers));
+      answerToggle.textContent = showAnswers ? '返回單題詳解' : '答案速查';
+      if (announce) {
+        const topicName = activeQuestion.parentElement.querySelector('h2').textContent;
+        const questionName = activeQuestion.querySelector('h3').textContent;
+        selectionStatus.textContent = showAnswers
+          ? '已顯示答案速查表'
+          : '已顯示 ' + topicName + '，' + questionName;
+      }
+    }
+
+    function navigateTo(id) {
+      const hash = '#' + id;
+      if (window.location.hash !== hash) {
+        const state = id === 'answers' ? { question: activeQuestion.id } : null;
+        history.pushState(state, '', hash);
+      }
+      renderLocation(true);
+    }
+
+    topicSelect.addEventListener('change', () => navigateTo(topicSelect.value + '/' + questionSelect.options[0].value));
+    questionSelect.addEventListener('change', () => navigateTo(topicSelect.value + '/' + questionSelect.value));
+    answerToggle.addEventListener('click', () => navigateTo(answers.hidden ? 'answers' : activeQuestion.id));
+    window.addEventListener('hashchange', () => renderLocation(true));
+    renderLocation();
+    picker.hidden = false;
+  </script>
+</body>
+</html>
